@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>FX Greeks tests</title>
+<style>body{font:14px system-ui;margin:32px}td{padding:3px 16px 3px 0}</style>
+<h1>Pricing engine tests</h1><p id="s">Running…</p><table id="t"></table>
+<script src="../js/pricing.js"></script><script src="../js/products.js"></script><script src="tests.js"></script>
+<script>
+const r = TestResults, bad = r.filter(x => !x.ok).length;
+s.textContent = bad ? `${bad} of ${r.length} failed` : `All ${r.length} passed`;
+for (const x of r) { const tr = t.insertRow(); for (const c of [x.ok ? '✓ pass' : '✗ FAIL', x.name, x.err.toExponential(1)]) tr.insertCell().textContent = c; }
+</script>
